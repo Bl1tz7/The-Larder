@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Larder — Homemade Food, Sold by Real Kitchens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F1E4;
+    --forest:#1F3A2E;
+    --forest-light:#2C4E3D;
+    --butter:#F0BE3D;
+    --tomato:#C1440E;
+    --charcoal:#232323;
+    --cream-card:#FFFDF7;
+    --wood:#8B5E3C;
+    --wood-dark:#6B4526;
+    --line: rgba(35,35,35,0.12);
+    --radius: 4px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--charcoal);
+    font-family:'Public Sans', sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    margin:0;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  img{display:block;max-width:100%;}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:3px solid var(--tomato);
+    outline-offset:2px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.site-nav{
+    position:sticky; top:0; z-index:100;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px; max-width:1180px; margin:0 auto;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif; font-weight:700; font-size:1.4rem;
+    color:var(--forest); text-decoration:none;
+  }
+  .logo .mark{
+    width:28px; height:28px; border-radius:50%;
+    background:var(--butter);
+    display:inline-flex; align-items:center; justify-content:center;
+    font-size:1rem;
+  }
+  nav.links{display:flex; gap:30px; align-items:center;}
+  nav.links a{
+    text-decoration:none; font-weight:500; font-size:0.95rem; color:var(--charcoal);
+    position:relative; padding:4px 0;
+  }
+  nav.links a::after{
+    content:""; position:absolute; left:0; bottom:-2px; width:0; height:2px;
+    background:var(--tomato); transition:width .2s ease;
+  }
+  nav.links a:hover::after{width:100%;}
+  .cart-btn{
+    display:flex; align-items:center; gap:8px;
+    background:var(--forest); color:var(--paper);
+    border:none; padding:10px 16px; border-radius:var(--radius);
+    font-family:'Public Sans',sans-serif; font-weight:600; font-size:0.9rem;
+    cursor:pointer;
+  }
+  .cart-count{
+    background:var(--tomato); color:#fff; border-radius:50%;
+    width:20px; height:20px; font-size:0.72rem;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .mobile-toggle{display:none; background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--forest);}
+
+  @media (max-width:860px){
+    nav.links{
+      position:fixed; top:64px; left:0; right:0; background:var(--paper);
+      flex-direction:column; align-items:flex-start; padding:20px 32px;
+      border-bottom:1px solid var(--line);
+      transform:translateY(-150%); transition:transform .25s ease; gap:16px;
+    }
+    nav.links.open{transform:translateY(0);}
+    .mobile-toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:72px 0 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-inner{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono',monospace; font-size:0.8rem; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--forest);
+    background:rgba(31,58,46,0.08); padding:6px 12px; border-radius:20px;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:3.4rem; line-height:1.05; color:var(--forest); max-width:11ch;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--tomato); font-weight:500;
+  }
+  .hero p.lead{
+    margin-top:22px; font-size:1.15rem; max-width:46ch; color:#40473f;
+  }
+  .hero-ctas{display:flex; gap:16px; margin-top:32px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px; border-radius:var(--radius);
+    font-weight:600; font-size:0.95rem; text-decoration:none; cursor:pointer;
+    border:2px solid transparent; transition:transform .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--tomato); color:#fff;}
+  .btn-secondary{background:transparent; color:var(--forest); border-color:var(--forest);}
+
+  .hero-shelf{
+    position:relative;
+  }
+  .jar-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:18px;
+  }
+  .jar-grid img{
+    width:100%; height:150px; object-fit:cover; border-radius:6px;
+    box-shadow:0 10px 24px rgba(35,35,35,0.16);
+  }
+  .jar-grid .tall{height:318px; grid-row:span 2;}
+  @media (max-width:860px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero h1{font-size:2.4rem; max-width:none;}
+  }
+
+  /* category chips strip */
+  .chip-strip{
+    display:flex; gap:12px; flex-wrap:wrap; padding:34px 0 10px;
+    border-top:1px solid var(--line); margin-top:44px;
+  }
+  .chip{
+    font-family:'IBM Plex Mono',monospace; font-size:0.82rem;
+    padding:8px 16px; border-radius:20px; border:1px solid var(--line);
+    background:var(--cream-card); cursor:pointer; white-space:nowrap;
+  }
+  .chip.active{background:var(--forest); color:var(--paper); border-color:var(--forest);}
+
+  /* ---------- SECTION HEADERS ---------- */
+  section{padding:76px 0;}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:40px; gap:20px; flex-wrap:wrap;
+  }
+  .section-head h2{font-size:2.3rem; color:var(--forest);}
+  .section-head p{max-width:44ch; color:#4b5249; margin-top:6px;}
+
+  /* ---------- MARKET / SHELF ---------- */
+  #market{background:var(--forest); color:var(--paper);}
+  #market .section-head h2{color:var(--paper);}
+  #market .section-head p{color:#cfd8cf;}
+
+  .shelf-row{position:relative; margin-bottom:56px;}
+  .shelf-row .plank{
+    position:absolute; bottom:-18px; left:-14px; right:-14px; height:16px;
+    background:linear-gradient(180deg, var(--wood) 0%, var(--wood-dark) 100%);
+    border-radius:2px; box-shadow:0 8px 14px rgba(0,0,0,0.35);
+  }
+  .card-grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(230px,1fr));
+    gap:26px; position:relative; z-index:2;
+  }
+  .food-card{
+    background:var(--cream-card); color:var(--charcoal);
+    border-radius:6px; overflow:hidden; position:relative;
+    display:flex; flex-direction:column;
+    box-shadow:0 4px 0 rgba(0,0,0,0.08);
+  }
+  .food-card img{height:150px; width:100%; object-fit:cover;}
+  .food-card .body{padding:16px 16px 18px; display:flex; flex-direction:column; gap:6px; flex:1;}
+  .food-card .seller{font-size:0.78rem; color:#6b7268; font-family:'IBM Plex Mono',monospace;}
+  .food-card h4{font-size:1.05rem; line-height:1.25;}
+  .food-card .desc{font-size:0.85rem; color:#5a615a; flex:1;}
+  .food-card .row-bottom{display:flex; align-items:center; justify-content:space-between; margin-top:8px;}
+  .price-tag{
+    font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:0.95rem;
+    color:var(--tomato); position:relative; padding-left:14px;
+  }
+  .price-tag::before{
+    content:""; position:absolute; left:0; top:50%; transform:translateY(-50%);
+    width:7px; height:7px; border-radius:50%; border:1.5px solid var(--tomato);
+  }
+  .add-btn{
+    border:none; background:var(--forest); color:var(--paper);
+    padding:8px 14px; border-radius:var(--radius); font-weight:600; font-size:0.82rem;
+    cursor:pointer;
+  }
+  .add-btn:hover{background:var(--forest-light);}
+
+  /* ---------- HOW IT WORKS / SELL ---------- */
+  #sell{background:var(--paper);}
+  .sell-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start;}
+  .steps{display:flex; flex-direction:column; gap:28px;}
+  .step{display:flex; gap:18px;}
+  .step .num{
+    font-family:'Fraunces',serif; font-size:1.6rem; color:var(--tomato);
+    min-width:44px;
+  }
+  .step h4{font-size:1.15rem; margin-bottom:6px;}
+  .step p{color:#4b5249; margin:0; font-size:0.95rem;}
+
+  .sell-form{
+    background:var(--cream-card); border-radius:8px; padding:32px;
+    border:1px solid var(--line);
+  }
+  .sell-form h3{font-size:1.3rem; margin-bottom:6px;}
+  .sell-form p.small{color:#5a615a; font-size:0.9rem; margin:0 0 20px;}
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-size:0.82rem; font-weight:600; margin-bottom:6px; color:var(--forest);}
+  .field input, .field select, .field textarea{
+    width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:var(--radius);
+    font-family:'Public Sans',sans-serif; font-size:0.95rem; background:#fff;
+  }
+  .field textarea{resize:vertical; min-height:80px;}
+  .form-msg{margin-top:14px; font-size:0.85rem; color:var(--forest); display:none;}
+  @media (max-width:860px){ .sell-grid{grid-template-columns:1fr;} }
+
+  /* ---------- ABOUT ---------- */
+  #about .about-grid{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:center;
+  }
+  #about img{border-radius:8px; width:100%; height:380px; object-fit:cover;}
+  #about .stat-row{display:flex; gap:36px; margin-top:28px; flex-wrap:wrap;}
+  #about .stat b{display:block; font-family:'Fraunces',serif; font-size:1.9rem; color:var(--tomato);}
+  #about .stat span{font-size:0.82rem; color:#5a615a; font-family:'IBM Plex Mono',monospace;}
+  @media (max-width:860px){ #about .about-grid{grid-template-columns:1fr;} }
+
+  /* ---------- TESTIMONIALS ---------- */
+  #reviews{background:var(--butter);}
+  .review-strip{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+  .review-card{
+    background:var(--cream-card); border-radius:8px; padding:26px;
+  }
+  .review-card p{font-size:0.98rem; color:#3a3f38; margin:0 0 16px; font-style:italic;}
+  .review-who{display:flex; align-items:center; gap:12px;}
+  .review-who img{width:40px; height:40px; border-radius:50%; object-fit:cover;}
+  .review-who b{display:block; font-size:0.9rem;}
+  .review-who span{font-size:0.78rem; color:#6b7268;}
+  @media (max-width:860px){ .review-strip{grid-template-columns:1fr;} }
+
+  /* ---------- CONTACT ---------- */
+  #contact{background:var(--forest); color:var(--paper);}
+  #contact .section-head h2{color:var(--paper);}
+  #contact .section-head p{color:#cfd8cf;}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px;}
+  .contact-info{display:flex; flex-direction:column; gap:22px;}
+  .contact-info .item b{display:block; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.05em; font-family:'IBM Plex Mono',monospace; color:var(--butter); margin-bottom:4px;}
+  .contact-form{background:var(--paper); color:var(--charcoal); border-radius:8px; padding:30px;}
+  .contact-form .field label{color:var(--forest);}
+  .submit-btn{
+    background:var(--tomato); color:#fff; border:none; padding:13px 24px;
+    border-radius:var(--radius); font-weight:600; cursor:pointer; font-size:0.95rem;
+  }
+  @media (max-width:860px){ .contact-grid{grid-template-columns:1fr;} }
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#16261d; color:#cfd8cf; padding:50px 0 26px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px;}
+  footer h4{color:var(--paper); font-size:1rem; margin-bottom:14px;}
+  footer ul{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px;}
+  footer a{text-decoration:none; font-size:0.9rem; color:#b9c3ba;}
+  footer a:hover{color:var(--butter);}
+  .footer-bottom{
+    margin-top:40px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.1);
+    display:flex; justify-content:space-between; font-size:0.8rem; color:#8b9990; flex-wrap:wrap; gap:10px;
+  }
+  @media (max-width:860px){ .footer-grid{grid-template-columns:1fr 1fr;} }
+
+  /* ---------- CART DRAWER ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(20,25,20,0.5); z-index:200;
+    opacity:0; pointer-events:none; transition:opacity .2s ease;
+  }
+  .overlay.open{opacity:1; pointer-events:auto;}
+  .cart-drawer{
+    position:fixed; top:0; right:0; bottom:0; width:380px; max-width:88vw;
+    background:var(--paper); z-index:201; box-shadow:-8px 0 30px rgba(0,0,0,0.2);
+    transform:translateX(100%); transition:transform .25s ease;
+    display:flex; flex-direction:column;
+  }
+  .cart-drawer.open{transform:translateX(0);}
+  .cart-head{
+    padding:22px 24px; border-bottom:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .cart-head h3{font-size:1.3rem; color:var(--forest);}
+  .cart-close{background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--forest);}
+  .cart-items{flex:1; overflow-y:auto; padding:18px 24px; display:flex; flex-direction:column; gap:16px;}
+  .cart-item{display:flex; gap:12px; align-items:center;}
+  .cart-item img{width:56px; height:56px; object-fit:cover; border-radius:6px;}
+  .cart-item .info{flex:1;}
+  .cart-item .info b{display:block; font-size:0.9rem;}
+  .cart-item .info span{font-size:0.8rem; color:#6b7268; font-family:'IBM Plex Mono',monospace;}
+  .cart-item button{background:none; border:none; color:var(--tomato); cursor:pointer; font-size:0.8rem; text-decoration:underline;}
+  .cart-empty{color:#6b7268; font-size:0.9rem; text-align:center; margin-top:40px;}
+  .cart-foot{padding:20px 24px; border-top:1px solid var(--line);}
+  .cart-total{display:flex; justify-content:space-between; font-weight:600; margin-bottom:14px; font-family:'IBM Plex Mono',monospace;}
+  .checkout-btn{
+    width:100%; background:var(--forest); color:var(--paper); border:none;
+    padding:14px; border-radius:var(--radius); font-weight:600; cursor:pointer; font-size:0.95rem;
+  }
+  .toast{
+    position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--charcoal); color:#fff; padding:12px 22px; border-radius:30px;
+    font-size:0.88rem; opacity:0; pointer-events:none; transition:all .25s ease; z-index:300;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#home" class="logo"><span class="mark">🥖</span>The Larder</a>
+    <nav class="links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#market">Market</a>
+      <a href="#sell">Sell</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div style="display:flex; align-items:center; gap:14px;">
+      <button class="cart-btn" onclick="openCart()">
+        🧺 Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">● Now serving 42 neighborhoods</span>
+        <h1>Someone nearby<br>just finished <em>cooking</em>.</h1>
+        <p class="lead">The Larder connects home cooks, bakers and small food makers directly with people hungry for something real — order a plate, or open your own kitchen to the block.</p>
+        <div class="hero-ctas">
+          <a href="#market" class="btn btn-primary">Browse the Market →</a>
+          <a href="#sell" class="btn btn-secondary">Start Selling</a>
+        </div>
+      </div>
+      <div class="hero-shelf">
+        <div class="jar-grid">
+          <img class="tall" src="https://loremflickr.com/400/650/homemade,curry" alt="Homemade curry in a bowl">
+          <img src="https://loremflickr.com/400/300/sourdough,bread" alt="Fresh sourdough loaf">
+          <img src="https://loremflickr.com/400/300/dumplings,food" alt="Steamed dumplings">
+        </div>
+      </div>
+    </div>
+
+    <div class="chip-strip" id="chipStrip">
+      <div class="chip active" data-filter="all">All dishes</div>
+      <div class="chip" data-filter="mains">Mains</div>
+      <div class="chip" data-filter="baked">Baked goods</div>
+      <div class="chip" data-filter="snacks">Street snacks</div>
+      <div class="chip" data-filter="sweets">Desserts</div>
+      <div class="chip" data-filter="preserves">Preserves</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section id="market">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>From their kitchen counter</h2>
+        <p>Every listing below is cooked to order by a real person in your area — not a warehouse.</p>
+      </div>
+    </div>
+
+    <div class="shelf-row">
+      <div class="card-grid" id="cardGrid"><!-- injected by JS --></div>
+      <div class="plank"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SELL -->
+<section id="sell">
+  <div class="wrap sell-grid">
+    <div>
+      <div class="section-head" style="margin-bottom:34px;">
+        <div>
+          <h2>Turn your kitchen into a stall</h2>
+          <p>No storefront, no delivery fleet required. Just a good recipe and a few photos.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">01</div>
+          <div><h4>List what you cook</h4><p>Add a dish, a price, and how many portions you can make this week.</p></div>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <div><h4>Snap a photo</h4><p>Listings with real photos of the actual dish sell out fastest — no stock imagery needed.</p></div>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <div><h4>Get an order</h4><p>Buyers nearby reserve a portion and choose pickup or drop-off.</p></div>
+        </div>
+        <div class="step">
+          <div class="num">04</div>
+          <div><h4>Cook, hand it over, get paid</h4><p>Payment lands in your account the same day the dish is delivered.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sell-form">
+      <h3>Apply to sell on The Larder</h3>
+      <p class="small">Tell us about your kitchen — we review new sellers within 2 business days.</p>
+      <form id="sellForm" onsubmit="return handleSell(event)">
+        <div class="field">
+          <label for="sellerName">Your name</label>
+          <input id="sellerName" type="text" required placeholder="e.g. Amina Wangari">
+        </div>
+        <div class="field">
+          <label for="sellerDish">Signature dish</label>
+          <input id="sellerDish" type="text" required placeholder="e.g. Coconut fish curry">
+        </div>
+        <div class="field">
+          <label for="sellerLoc">Neighborhood</label>
+          <input id="sellerLoc" type="text" required placeholder="e.g. Kilimani, Nairobi">
+        </div>
+        <div class="field">
+          <label for="sellerNote">Tell us about your cooking</label>
+          <textarea id="sellerNote" placeholder="What do you make, and how often could you cook for orders?"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Submit application</button>
+        <p class="form-msg" id="sellMsg">Thanks — your application is in. We'll email you within 2 days.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <img src="https://loremflickr.com/600/500/market,vegetables" alt="Person arranging fresh produce at a market stall">
+    <div>
+      <div class="section-head" style="margin-bottom:20px;">
+        <div>
+          <h2>Built around real kitchens</h2>
+          <p>The Larder started with one simple idea: the best meal in your neighborhood is probably already being cooked a few doors down — it just doesn't have anywhere to be sold.</p>
+        </div>
+      </div>
+      <p style="color:#4b5249; max-width:56ch;">We built a marketplace where home cooks, small bakeries and food-cart owners can list what they're making that day, and where anyone craving a real, homemade plate can find it — no middle-man kitchen, no mystery ingredients.</p>
+      <div class="stat-row">
+        <div class="stat"><b>1,860</b><span>ACTIVE HOME COOKS</span></div>
+        <div class="stat"><b>42</b><span>NEIGHBORHOODS</span></div>
+        <div class="stat"><b>9,400+</b><span>MEALS DELIVERED</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>What neighbors are saying</h2>
+        <p>Real orders, real kitchens, real opinions.</p>
+      </div>
+    </div>
+    <div class="review-strip">
+      <div class="review-card">
+        <p>"I found a woman two streets over who makes the same nyama choma my grandmother used to. I order every Friday now."</p>
+        <div class="review-who">
+          <img src="https://loremflickr.com/80/80/portrait,woman" alt="Customer portrait">
+          <div><b>Wanjiru K.</b><span>Buyer, Kilimani</span></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <p>"I started selling my mandazi on the side. Three months later it covers half my rent — and I still have a day job."</p>
+        <div class="review-who">
+          <img src="https://loremflickr.com/80/80/portrait,man" alt="Seller portrait">
+          <div><b>David O.</b><span>Seller, South B</span></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <p>"No app has ever gotten me closer to actual home cooking. It feels like ordering from a friend, because half the time it is one."</p>
+        <div class="review-who">
+          <img src="https://loremflickr.com/80/80/portrait,person" alt="Customer portrait">
+          <div><b>Faith M.</b><span>Buyer, Lavington</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Get in touch</h2>
+        <p>Questions about an order, a listing, or just want to say hi — we read everything.</p>
+      </div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="item"><b>Email</b>hello@thelarder.example</div>
+        <div class="item"><b>Phone</b>+254 700 000 000</div>
+        <div class="item"><b>Hours</b>Every day, 8am – 9pm</div>
+        <div class="item"><b>Based in</b>Nairobi, with cooks across 42 neighborhoods</div>
+      </div>
+      <div class="contact-form">
+        <form onsubmit="return handleContact(event)">
+          <div class="field">
+            <label for="cName">Name</label>
+            <input id="cName" type="text" required>
+          </div>
+          <div class="field">
+            <label for="cEmail">Email</label>
+            <input id="cEmail" type="email" required>
+          </div>
+          <div class="field">
+            <label for="cMsg">Message</label>
+            <textarea id="cMsg" required placeholder="How can we help?"></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send message</button>
+          <p class="form-msg" id="contactMsg" style="color:var(--forest);">Message sent — we'll reply within a day.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <a href="#home" class="logo" style="color:var(--paper); margin-bottom:12px; display:inline-flex;"><span class="mark">🥖</span>The Larder</a>
+      <p style="color:#9fac9f; font-size:0.88rem; max-width:32ch; margin-top:12px;">A marketplace for the food already being cooked in kitchens near you.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul><li><a href="#market">Market</a></li><li><a href="#sell">Sell food</a></li><li><a href="#about">About us</a></li></ul>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <ul><li><a href="#contact">Contact</a></li><li><a href="#">Help center</a></li><li><a href="#">Trust & safety</a></li></ul>
+    </div>
+    <div>
+      <h4>Follow</h4>
+      <ul><li><a href="#">Instagram</a></li><li><a href="#">TikTok</a></li><li><a href="#">Facebook</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 The Larder. All rights reserved.</span>
+    <span>Made for people who'd rather eat something homemade.</span>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <h3>Your basket</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Total</span><span id="cartTotal" class="mono">KSh 0</span></div>
+    <button class="checkout-btn" onclick="checkout()">Checkout</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const dishes = [
+    {id:1, name:"Coconut Fish Curry", seller:"Amina's Kitchen", price:650, cat:"mains", img:"https://loremflickr.com/400/300/fish,curry"},
+    {id:2, name:"Slow-Roasted Nyama Choma", seller:"David's Grill", price:900, cat:"mains", img:"https://loremflickr.com/400/300/grilled,meat"},
+    {id:3, name:"Sourdough Loaf", seller:"Flour & Faith Bakery", price:400, cat:"baked", img:"https://loremflickr.com/400/300/sourdough,loaf"},
+    {id:4, name:"Cardamom Cinnamon Rolls (6)", seller:"Nia's Ovens", price:550, cat:"baked", img:"https://loremflickr.com/400/300/cinnamon,rolls"},
+    {id:5, name:"Mandazi, dozen", seller:"David's Kitchen", price:300, cat:"snacks", img:"https://loremflickr.com/400/300/mandazi,fried,dough"},
+    {id:6, name:"Samosas (Beef), 10pc", seller:"Corner Pot", price:450, cat:"snacks", img:"https://loremflickr.com/400/300/samosa,snack"},
+    {id:7, name:"Mango Chili Jam", seller:"Faith's Pantry", price:380, cat:"preserves", img:"https://loremflickr.com/400/300/mango,jam,jar"},
+    {id:8, name:"Pickled Vegetables", seller:"The Green Jar", price:320, cat:"preserves", img:"https://loremflickr.com/400/300/pickled,vegetables,jar"},
+    {id:9, name:"Passion Fruit Cheesecake Slice", seller:"Sweet Hands Bakery", price:420, cat:"sweets", img:"https://loremflickr.com/400/300/passionfruit,cheesecake"},
+    {id:10, name:"Chocolate Tiffin Bites (8)", seller:"Nia's Ovens", price:500, cat:"sweets", img:"https://loremflickr.com/400/300/chocolate,tiffin"},
+    {id:11, name:"Beef Pilau, family size", seller:"Amina's Kitchen", price:1100, cat:"mains", img:"https://loremflickr.com/400/300/pilau,rice"},
+    {id:12, name:"Banana Bread Loaf", seller:"Flour & Faith Bakery", price:380, cat:"baked", img:"https://loremflickr.com/400/300/banana,bread"},
+  ];
+
+  const grid = document.getElementById('cardGrid');
+  let cart = [];
+
+  function renderCards(filter='all'){
+    grid.innerHTML = '';
+    const list = filter === 'all' ? dishes : dishes.filter(d => d.cat === filter);
+    list.forEach(d => {
+      const card = document.createElement('div');
+      card.className = 'food-card';
+      card.innerHTML = `
+        <img src="${d.img}" alt="${d.name}" loading="lazy">
+        <div class="body">
+          <span class="seller">${d.seller}</span>
+          <h4>${d.name}</h4>
+          <div class="row-bottom">
+            <span class="price-tag">KSh ${d.price}</span>
+            <button class="add-btn" onclick="addToCart(${d.id})">Add</button>
+          </div>
+        </div>`;
+      grid.appendChild(card);
+    });
+  }
+  renderCards();
+
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      renderCards(chip.dataset.filter);
+    });
+  });
+
+  function addToCart(id){
+    const dish = dishes.find(d => d.id === id);
+    const existing = cart.find(c => c.id === id);
+    if(existing){ existing.qty += 1; } else { cart.push({...dish, qty:1}); }
+    updateCartUI();
+    showToast(`${dish.name} added to basket`);
+  }
+
+  function removeFromCart(id){
+    cart = cart.filter(c => c.id !== id);
+    updateCartUI();
+  }
+
+  function updateCartUI(){
+    const count = cart.reduce((s,c) => s + c.qty, 0);
+    document.getElementById('cartCount').textContent = count;
+    const itemsEl = document.getElementById('cartItems');
+    if(cart.length === 0){
+      itemsEl.innerHTML = '<p class="cart-empty">Your basket is empty — go find something good.</p>';
+    } else {
+      itemsEl.innerHTML = cart.map(c => `
+        <div class="cart-item">
+          <img src="${c.img}" alt="${c.name}">
+          <div class="info">
+            <b>${c.name}</b>
+            <span>Qty ${c.qty} · KSh ${c.price * c.qty}</span>
+          </div>
+          <button onclick="removeFromCart(${c.id})">Remove</button>
+        </div>`).join('');
+    }
+    const total = cart.reduce((s,c) => s + c.price * c.qty, 0);
+    document.getElementById('cartTotal').textContent = `KSh ${total}`;
+  }
+
+  function openCart(){
+    document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('overlay').classList.add('open');
+  }
+  function closeCart(){
+    document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('overlay').classList.remove('open');
+  }
+
+  function checkout(){
+    if(cart.length === 0){ showToast("Your basket is empty"); return; }
+    showToast("Order placed — your cooks have been notified!");
+    cart = [];
+    updateCartUI();
+    closeCart();
+  }
+
+  function showToast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+  }
+
+  function handleSell(e){
+    e.preventDefault();
+    document.getElementById('sellMsg').style.display = 'block';
+    e.target.reset();
+    return false;
+  }
+  function handleContact(e){
+    e.preventDefault();
+    document.getElementById('contactMsg').style.display = 'block';
+    e.target.reset();
+    return false;
+  }
+</script>
+
+</body>
+</html>
